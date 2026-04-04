@@ -406,14 +406,24 @@
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             border-radius: 50%;
             padding: 3px;
-            box-shadow: 0 0 60px rgba(139, 92, 246, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.1), 0 0 100px rgba(124, 58, 237, 0.3);
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.5), inset 0 0 30px rgba(255, 255, 255, 0.15), 0 0 80px rgba(0, 144, 255, 0.3);
             animation: profileFloat 4s ease-in-out infinite;
             position: relative;
             transition: all 0.3s ease-out;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
+
         .profile-image:hover {
-            box-shadow: 0 0 80px rgba(139, 92, 246, 0.8), inset 0 0 40px rgba(255, 255, 255, 0.15), 0 0 120px rgba(124, 58, 237, 0.5);
+            box-shadow: 0 0 80px rgba(0, 212, 255, 0.8), inset 0 0 40px rgba(255, 255, 255, 0.2), 0 0 100px rgba(0, 255, 163, 0.3);
+            transform: scale(1.05);
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.08);
         }
 
         @keyframes profileFloat {
@@ -431,7 +441,7 @@
             }
         }
 
-        .profile-image div {
+        .profile-image img {
             width: 100%;
             height: 100%;
             border-radius: 50%;
@@ -1266,7 +1276,7 @@
     <section class="hero">
         <div class="hero-content">
             <div class="profile-image">
-                <div>MP</div>
+                <img src="profile.jpeg" alt="MP">
             </div>
             <h1>Mithilesh P</h1>
             <p class="title">The Next Generation Software Engineer</p>
@@ -1527,7 +1537,7 @@
 
                 <div class="social-links scroll-reveal">
                     <a href="https://linkedin.com/in/mithilesh2006" class="social-link" title="LinkedIn">in</a>
-                    <a href="https://github.com/mithilesh_2006" class="social-link" title="GitHub">⚙️</a>
+                    <a href="https://github.com/mithilesh-2006" class="social-link" title="GitHub">⚙️</a>
                     <a href="https://leetcode.com/mithilesh_2006" class="social-link" title="LeetCode">LC</a>
                     <a href="tel:+918903780036" class="social-link" title="Phone">☎️</a>
                 </div>
