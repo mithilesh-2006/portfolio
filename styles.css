@@ -1691,3 +1691,303 @@ a.detail-value:hover {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ==========================================================================
+   Mini 3D Flip Cards (Projects Grid)
+   ========================================================================== */
+.projects-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.65rem;
+}
+
+.flip-card {
+    perspective: 1200px;
+    height: 310px;
+    cursor: pointer;
+}
+
+.flip-card.is-hidden {
+    display: none;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flip-card-front {
+    background: var(--white);
+    border: 1px solid rgba(110, 106, 99, 0.16);
+    border-top: 4px solid var(--orange);
+    box-shadow: var(--shadow-sm);
+}
+
+.flip-card-back {
+    background: var(--espresso);
+    color: var(--white);
+    border-top: 4px solid var(--orange);
+    box-shadow: var(--shadow-md);
+    transform: rotateY(180deg);
+}
+
+.flip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.flip-num {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--orange);
+}
+
+.flip-kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+    margin-bottom: 0.3rem;
+}
+
+.flip-front-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.32rem;
+    color: var(--espresso);
+    line-height: 1.25;
+    margin-bottom: 0.45rem;
+}
+
+.flip-hook {
+    font-size: 0.88rem;
+    color: var(--taupe);
+    line-height: 1.45;
+}
+
+.flip-front-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.flip-front-foot .project-tech-list {
+    gap: 0.35rem;
+}
+
+.flip-front-foot .project-tech-list span {
+    font-size: 0.72rem;
+    padding: 0.24rem 0.6rem;
+}
+
+.flip-cue {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--orange);
+    white-space: nowrap;
+}
+
+.flip-back-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--orange);
+}
+
+.flip-card-back h3 {
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    color: var(--white);
+    line-height: 1.25;
+}
+
+.flip-card-back p {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.5;
+}
+
+.flip-back-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.flip-back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: var(--white);
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all var(--transition);
+}
+
+.flip-back-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 992px) {
+    .projects-flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-flip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flip-card {
+        height: 290px;
+    }
+}
+
+
+/* ==========================================================================
+   Projects Section Highlight (Unified Dark Charcoal + Crisp White / Orange Flip)
+   ========================================================================== */
+.section-projects {
+    background: var(--canvas);
+    padding-block: 56px;
+}
+
+.section-projects .container {
+    background: radial-gradient(circle at 85% 15%, rgba(252, 92, 2, 0.14) 0%, transparent 45%),
+                linear-gradient(180deg, #1E1B17 0%, #151310 100%);
+    color: var(--white);
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 768px) {
+    .section-projects .container {
+        border-radius: 22px;
+        padding: 2.5rem 1.25rem;
+    }
+}
+
+.section-projects .section-title {
+    color: var(--white);
+}
+
+.section-projects .filter-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.section-projects .filter-btn:hover {
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.section-projects .filter-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+}
+
+.section-projects .flip-card-front {
+    background: var(--white);
+    border: none;
+    border-top: 4px solid var(--orange);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.section-projects .flip-card-back {
+    background: linear-gradient(135deg, #FC5C02 0%, #E04B00 100%);
+    border-top: 4px solid var(--white);
+    box-shadow: 0 22px 48px rgba(252, 92, 2, 0.32);
+}
+
+.section-projects .flip-back-kicker {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.section-projects .flip-card-back p {
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.section-projects .case-study-btn {
+    background: var(--white);
+    border-color: var(--white);
+    color: var(--orange);
+}
+
+.section-projects .case-study-btn:hover {
+    background: var(--espresso);
+    border-color: var(--espresso);
+    color: var(--white);
+}
+
+
+/* ==========================================================================
+   Technical Skills Floating Rounded Container (Matching Projects Color Scheme)
+   ========================================================================== */
+#skills.section-sand {
+    background: var(--canvas);
+    padding-block: 56px;
+}
+
+#skills .container {
+    background: radial-gradient(circle at 85% 15%, rgba(252, 92, 2, 0.14) 0%, transparent 45%),
+                linear-gradient(180deg, #1E1B17 0%, #151310 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    box-shadow: var(--shadow-lg);
+}
+
+#skills .section-title {
+    color: var(--white);
+}
+
+#skills .skill-card {
+    background: var(--white);
+    border: none;
+    border-top: 4px solid var(--orange);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+@media (max-width: 768px) {
+    #skills .container {
+        border-radius: 22px;
+        padding: 2.5rem 1.25rem;
+    }
+}

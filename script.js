@@ -89,7 +89,7 @@
 
     // ========== PROJECT CATEGORY FILTERING ==========
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectRows = document.querySelectorAll('.project-row');
+    const flipCards = document.querySelectorAll('.flip-card');
 
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -102,14 +102,26 @@
             btn.classList.add('active');
             btn.setAttribute('aria-selected', 'true');
 
-            projectRows.forEach((row) => {
-                const categories = (row.dataset.category || '').split(' ');
+            flipCards.forEach((card) => {
+                const categories = (card.dataset.category || '').split(' ');
                 const shouldShow = filter === 'all' || categories.includes(filter);
-                row.classList.toggle('is-hidden', !shouldShow);
+                card.classList.toggle('is-hidden', !shouldShow);
                 if (shouldShow) {
-                    row.classList.add('visible');
+                    card.classList.add('visible');
                 }
             });
+        });
+    });
+
+    // Tap / keyboard flip support for touch & accessibility
+    flipCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-open-case]')) return;
+            if (e.target.closest('.flip-back-btn')) {
+                card.classList.remove('is-flipped');
+                return;
+            }
+            card.classList.toggle('is-flipped');
         });
     });
 
