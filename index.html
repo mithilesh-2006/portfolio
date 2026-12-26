@@ -3,313 +3,645 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mithilesh P - Aspiring Software Engineer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Portfolio of Mithilesh P — Developer & UI/UX Designer building modern, user-centric web applications.">
+    <title>Mithilesh P — Developer &amp; UI/UX Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    
 </head>
 <body>
-    
-    <!-- Particles Background -->
-    <div class="particles" id="particles"></div>
-
-    <!-- Screen Glow -->
-    <div class="screen-glow"></div>
-
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-glow"></div>
-
-    <!-- Scroll Progress -->
-    <div class="scroll-progress"></div>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <!-- Navigation -->
-    <nav>
-        <div class="logo">MP</div>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="nav-container">
+            <a href="#top" class="brand" aria-label="Mithilesh P Home">
+                <span class="brand-mark">MP</span>
+                <span class="brand-name">Mithilesh P</span>
+            </a>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="profile-image">
-                <img src="data/profile_img.jpeg" alt="Mithilesh P" class="scroll-reveal">
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section (Yellow-Reference Editorial Split + Organic Orange Blob) -->
+        <section class="hero">
+            <!-- Organic Orange Blob Backdrop -->
+            <div class="hero-blob-wrap" aria-hidden="true">
+                <svg class="hero-blob-svg" viewBox="0 0 720 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                    <path d="M126.5 0H720V515C656 598 552 652 442 666C325 681 206 635 142 544C82 459 95 362 54 275C18 199 -22 104 34 39C62 6 95 0 126.5 0Z" fill="#FC5C02"/>
+                </svg>
             </div>
-            <h1>Mithilesh P</h1>
-            <p class="title">Aspiring Software Engineer</p>
-            <p class="subtitle">Passionate Computer Science undergraduate focused on building modern, responsive, and user-centric web applications. Skilled in creating intuitive user interfaces, developing interactive web experiences, and writing clean, maintainable code using modern frontend technologies. Continuously exploring UI/UX design, frontend frameworks, and best practices in web development.</p>
-            <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+
+            <div class="container hero-grid">
+                <div class="hero-text reveal">
+                    <span class="hero-eyebrow">Developer &amp; UI/UX Designer</span>
+                    <h1 class="hero-title">
+                        Hello, my name<br>
+                        is <span>Mithilesh P</span>
+                    </h1>
+                    <p class="hero-bio">
+                        Passionate Computer Science undergraduate at PSG iTech focused on building modern, responsive, and user-centric web applications. I craft intuitive interfaces and write clean, maintainable code across the full stack.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">Projects</a>
+                        <a href="https://linkedin.com/in/mithilesh2006" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="portrait-frame">
+                        <img src="data/profile_img.png" alt="Mithilesh P portrait" class="portrait-img">
+                    </div>
+                    <div class="floating-badge">
+                        <span class="badge-dot"></span>
+                        <div>
+                            <strong>BE CSE &bull; CGPA 8.76</strong>
+                            <span>PSG iTech, Coimbatore</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="contact-info">
-                <div class="info-item scroll-reveal">
-                    <strong>Location</strong>
-                    <span>Coimbatore, Tamil Nadu</span>
+
+            <!-- Quick Highlights Strip -->
+            <div class="container">
+                <div class="hero-strip reveal">
+                    <div class="strip-item">
+                        <span class="strip-label">Location</span>
+                        <span class="strip-value">Coimbatore, Tamil Nadu</span>
+                    </div>
+                    <div class="strip-item">
+                        <span class="strip-label">Primary Email</span>
+                        <a href="mailto:mithileshprabu3@gmail.com" class="strip-value strip-link">mithileshprabu3@gmail.com</a>
+                    </div>
+                    <div class="strip-item">
+                        <span class="strip-label">Academic Email</span>
+                        <a href="mailto:24z189@psgitech.ac.in" class="strip-value strip-link">24z189@psgitech.ac.in</a>
+                    </div>
+                    <div class="strip-item">
+                        <span class="strip-label">Phone</span>
+                        <a href="tel:+918903780036" class="strip-value strip-link">+91 89037 80036</a>
+                    </div>
                 </div>
-                <div class="info-item scroll-reveal">
-                    <strong>Email</strong>
-                    <span>mithileshprabu3@gmail.com</span> <br>
-                    <span>24z189@psgitech.ac.in</span>
+            </div>
+        </section>
+
+        <!-- About & Education Section -->
+        <section id="about" class="section section-about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Background</span>
+                    <h2 class="section-title">About Me</h2>
+                    <div class="title-accent"></div>
                 </div>
-                <div class="info-item scroll-reveal">
-                    <strong>Phone</strong>
-                    <span>+91 89037 80036</span>
+
+                <div class="about-grid">
+                    <div class="about-story reveal">
+                        <h3 class="subsection-title">Who I Am</h3>
+                        <p>
+                            I'm a Computer Science student at PSG Institute of Technology and Applied Research with a strong foundation in programming languages and web development. I have hands-on experience in full-stack development and am passionate about building efficient, scalable solutions.
+                        </p>
+                        <p>
+                            Currently pursuing my Bachelor's degree while actively contributing to projects that challenge me to apply theoretical knowledge to practical problems. I'm always eager to learn new technologies and methodologies that elevate my craft.
+                        </p>
+
+                        <h3 class="subsection-title what-i-do-title">What I Do</h3>
+                        <div class="pillars-grid">
+                            <div class="pillar-card">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Full-Stack Web Development</h4>
+                                    <p>End-to-end applications with clean backends and databases.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                                </div>
+                                <div>
+                                    <h4>UI/UX Design</h4>
+                                    <p>User-centric interfaces crafted in Figma with clarity.</p>
+                                </div>
+                            </div>
+                            <div class="pillar-card">
+                                <div class="pillar-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>
+                                </div>
+                                <div>
+                                    <h4>Responsive Web Design</h4>
+                                    <p>Fluid layouts tailored for desktop, tablet, and mobile.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="education-col reveal">
+                        <h3 class="subsection-title">Education</h3>
+                        <div class="edu-list">
+                            <article class="edu-card edu-card-featured">
+                                <div class="edu-meta">
+                                    <span class="edu-period">2024 – Present</span>
+                                    <span class="edu-score">CGPA: 8.76</span>
+                                </div>
+                                <h4>Bachelor of Engineering, Computer Science</h4>
+                                <p>PSG Institute of Technology and Applied Research</p>
+                            </article>
+
+                            <article class="edu-card">
+                                <div class="edu-meta">
+                                    <span class="edu-period">2023 – 2024</span>
+                                    <span class="edu-score">95.17%</span>
+                                </div>
+                                <h4>Higher Secondary Certificate (HSC)</h4>
+                                <p>Sri Vidhya Bharati Matric Hr Sec School</p>
+                            </article>
+
+                            <article class="edu-card">
+                                <div class="edu-meta">
+                                    <span class="edu-period">2021 – 2022</span>
+                                    <span class="edu-score">95.4%</span>
+                                </div>
+                                <h4>Secondary School Leaving Certificate (SSLC)</h4>
+                                <p>Sri Vidhya Bharati Matric Hr Sec School</p>
+                            </article>
+                        </div>
+
+                        <!-- Human "Beyond Code" Layer -->
+                        <div class="beyond-code">
+                            <span class="beyond-label">Beyond Code</span>
+                            <div class="beyond-pills">
+                                <span class="beyond-pill">UI Wireframing &amp; Sketching</span>
+                                <span class="beyond-pill">Tamil Literary Leadership</span>
+                                <span class="beyond-pill">NSS Community Outreach</span>
+                                <span class="beyond-pill">LeetCode Problem Solving</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="info-item scroll-reveal">
-                    <strong>Status</strong>
-                    <span>Pursuing BE CSE (CGPA: 8.76)</span>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section section-sand">
+            <div class="container">
+                <div class="section-header section-header-center reveal">
+                    <span class="section-kicker">Capabilities</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                    <div class="title-accent"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">01</span>
+                            <h3>Languages</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">C</span>
+                            <span class="skill-tag">C++ (STL)</span>
+                            <span class="skill-tag">Java</span>
+                            <span class="skill-tag">PHP</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">02</span>
+                            <h3>Frontend</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Responsive Design</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">03</span>
+                            <h3>Backend &amp; Database</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PHP</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Supabase</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">04</span>
+                            <h3>Tools &amp; Frameworks</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">n8n</span>
+                            <span class="skill-tag">Linux</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">05</span>
+                            <h3>Core Concepts</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Operating Systems</span>
+                            <span class="skill-tag">DBMS</span>
+                            <span class="skill-tag">OOPS</span>
+                            <span class="skill-tag">Data Structures &amp; Algorithms</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-num">06</span>
+                            <h3>Additional Skills</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MS Excel</span>
+                            <span class="skill-tag">MS Word</span>
+                            <span class="skill-tag">MS PowerPoint</span>
+                            <span class="skill-tag">Canvas</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section section-projects">
+            <div class="container">
+                <div class="section-header section-header-center reveal">
+                    <span class="section-kicker">Selected Work</span>
+                    <h2 class="section-title">Projects</h2>
+                    <div class="title-accent"></div>
+                </div>
+
+                <!-- Project Category Filter -->
+                <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+                    <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; AI</button>
+                    <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; Tools</button>
+                    <button class="filter-btn" data-filter="iot" role="tab" aria-selected="false">IoT &amp; Physics</button>
+                </div>
+
+                <div class="projects-showcase">
+                    <!-- Project 01 -->
+                    <article class="project-row reveal" data-category="web" data-project="allocation">
+                        <div class="project-body">
+                            <div class="project-meta-top">
+                                <span class="project-index">01 / Full-Stack Web</span>
+                                <div class="project-badges">
+                                    <span class="role-badge">UI &amp; Full-Stack</span>
+                                    <span class="year-badge">2025</span>
+                                </div>
+                            </div>
+                            <h3>Project Allocation System</h3>
+                            <p>
+                                A web-based system for managing and allocating projects within the Software Development Center at PSG iTech. Streamlines project assignment and tracking with an intuitive interface and robust backend.
+                            </p>
+                            <div class="project-footer-row">
+                                <div class="project-tech-list">
+                                    <span>PHP</span>
+                                    <span>MySQL</span>
+                                    <span>HTML</span>
+                                    <span>CSS</span>
+                                </div>
+                                <button type="button" class="case-study-btn" data-open-case="allocation">Case Study &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="project-art project-art-orange" aria-hidden="true">
+                            <div class="art-card">
+                                <div class="art-dots"><span></span><span></span><span></span></div>
+                                <div class="art-bars">
+                                    <div class="art-bar w-80"></div>
+                                    <div class="art-bar w-60"></div>
+                                    <div class="art-bar w-90"></div>
+                                </div>
+                                <span class="art-tag">PSG iTech SDC</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02 -->
+                    <article class="project-row project-row-reverse reveal" data-category="web python" data-project="nexpa">
+                        <div class="project-body">
+                            <div class="project-meta-top">
+                                <span class="project-index">02 / AI &amp; Backend</span>
+                                <div class="project-badges">
+                                    <span class="role-badge">AI &amp; Backend Lead</span>
+                                    <span class="year-badge">2025</span>
+                                </div>
+                            </div>
+                            <h3>Nexpa — AI Reimbursement System</h3>
+                            <p>
+                                An intelligent reimbursement management system designed to streamline expense claims for organizations. Features automated claim submission, approval workflows, AI-based validation, and smart categorization.
+                            </p>
+                            <div class="project-footer-row">
+                                <div class="project-tech-list">
+                                    <span>Flask</span>
+                                    <span>Supabase</span>
+                                    <span>AI</span>
+                                    <span>Python</span>
+                                </div>
+                                <button type="button" class="case-study-btn" data-open-case="nexpa">Case Study &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="project-art project-art-espresso" aria-hidden="true">
+                            <div class="art-card">
+                                <div class="art-pill">AI Validation Active</div>
+                                <div class="art-metric">+94%</div>
+                                <span class="art-tag">Automated Expense Workflows</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03 -->
+                    <article class="project-row reveal" data-category="python" data-project="certificate">
+                        <div class="project-body">
+                            <div class="project-meta-top">
+                                <span class="project-index">03 / Automation Tool</span>
+                                <div class="project-badges">
+                                    <span class="role-badge">Solo Build</span>
+                                    <span class="year-badge">2025</span>
+                                </div>
+                            </div>
+                            <h3>E-Certificate Generator</h3>
+                            <p>
+                                An automated certificate generation tool built with Python libraries. Efficiently creates professional certificates from structured data, ideal for event management and course completion verification.
+                            </p>
+                            <div class="project-footer-row">
+                                <div class="project-tech-list">
+                                    <span>Python</span>
+                                    <span>PDF Generation</span>
+                                    <span>Automation</span>
+                                </div>
+                                <button type="button" class="case-study-btn" data-open-case="certificate">Case Study &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="project-art project-art-sand" aria-hidden="true">
+                            <div class="art-card">
+                                <svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+                                <span class="art-tag">Batch PDF Engine</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04 -->
+                    <article class="project-row project-row-reverse reveal" data-category="iot" data-project="domotics">
+                        <div class="project-body">
+                            <div class="project-meta-top">
+                                <span class="project-index">04 / Hardware &amp; IoT</span>
+                                <div class="project-badges">
+                                    <span class="role-badge">Embedded &amp; IoT</span>
+                                    <span class="year-badge">2024</span>
+                                </div>
+                            </div>
+                            <h3>DOMOTICS Smart Home</h3>
+                            <p>
+                                A comprehensive smart home prototype integrating real-time automation. Features gas sensor monitoring, light sensor controls, keypad security access, fire detection, and laser perimeter security systems.
+                            </p>
+                            <div class="project-footer-row">
+                                <div class="project-tech-list">
+                                    <span>Arduino</span>
+                                    <span>IoT</span>
+                                    <span>C</span>
+                                    <span>Sensors</span>
+                                </div>
+                                <button type="button" class="case-study-btn" data-open-case="domotics">Case Study &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="project-art project-art-orange" aria-hidden="true">
+                            <div class="art-card">
+                                <svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                                <span class="art-tag">5-Sensor Security Mesh</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 05 -->
+                    <article class="project-row reveal" data-category="iot python" data-project="stress">
+                        <div class="project-body">
+                            <div class="project-meta-top">
+                                <span class="project-index">05 / Applied Physics</span>
+                                <div class="project-badges">
+                                    <span class="role-badge">Research &amp; Analysis</span>
+                                    <span class="year-badge">2024</span>
+                                </div>
+                            </div>
+                            <h3>Stress Analyzer using Polarization</h3>
+                            <p>
+                                An innovative prototype capable of analyzing internal stress in amorphous materials using optical polarization techniques, bridging physical principles with practical computational analysis.
+                            </p>
+                            <div class="project-footer-row">
+                                <div class="project-tech-list">
+                                    <span>Physics</span>
+                                    <span>Data Analysis</span>
+                                    <span>Python</span>
+                                </div>
+                                <button type="button" class="case-study-btn" data-open-case="stress">Case Study &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="project-art project-art-espresso" aria-hidden="true">
+                            <div class="art-card">
+                                <svg class="art-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+                                <span class="art-tag">Optical Stress Mapping</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Leadership Section -->
+        <section id="experience" class="section section-sand">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">Journey</span>
+                    <h2 class="section-title">Experience &amp; Leadership</h2>
+                    <div class="title-accent"></div>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3>Front-End Web Development Internship</h3>
+                                    <p class="timeline-org">EDUNET</p>
+                                </div>
+                                <span class="timeline-date">Aug 2025 – Oct 2025</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Developed responsive web applications focusing on front-end technologies. Gained practical experience in modern web development workflows and industry best practices.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3>Editor</h3>
+                                    <p class="timeline-org">Computer Society Of India (CSI)</p>
+                                </div>
+                                <span class="timeline-date">Oct 2025 – Present</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Leading content creation and editorial responsibilities, managing technical publications and communications for the student chapter.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3>Joint Secretary</h3>
+                                    <p class="timeline-org">Tamil Mandram</p>
+                                </div>
+                                <span class="timeline-date">Oct 2025 – Present</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Co-leading organizational activities and cultural initiatives. Previously served as Treasurer and Member across multiple terms.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-head">
+                                <div>
+                                    <h3>Volunteer</h3>
+                                    <p class="timeline-org">National Service Scheme (NSS)</p>
+                                </div>
+                                <span class="timeline-date">Oct 2024 – Present</span>
+                            </div>
+                            <p class="timeline-desc">
+                                Contributing to community service initiatives and social welfare programs while actively participating in NSS outreach activities.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section section-contact">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <div class="contact-info-col">
+                        <span class="contact-kicker">Let's Connect</span>
+                        <h2>Get In Touch</h2>
+                        <p>
+                            I'm always open to new opportunities, internships, collaborations, and interesting conversations. Let's build something meaningful together.
+                        </p>
+                        <div class="contact-cta-group">
+                            <a href="mailto:mithileshprabu3@gmail.com" class="btn btn-primary">Send an Email</a>
+                            <button type="button" class="btn btn-sand-outline" id="copyEmailBtn" data-email="mithileshprabu3@gmail.com">
+                                Copy Email
+                            </button>
+                        </div>
+                        <span class="copy-toast" id="copyToast" role="status" aria-live="polite"></span>
+                    </div>
+
+                    <div class="contact-links-col">
+                        <div class="contact-detail">
+                            <span class="detail-label">Location</span>
+                            <span class="detail-value">Coimbatore, Tamil Nadu</span>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="detail-label">Phone</span>
+                            <a href="tel:+918903780036" class="detail-value">+91 89037 80036</a>
+                        </div>
+                        <div class="contact-detail">
+                            <span class="detail-label">Social Profiles</span>
+                            <div class="social-row">
+                                <a href="https://linkedin.com/in/mithilesh2006" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                </a>
+                                <a href="https://github.com/mithilesh-2006" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub" title="GitHub">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                                </a>
+                                <a href="https://leetcode.com/mithilesh_2006" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LeetCode" title="LeetCode">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+                                </a>
+                                <a href="tel:+918903780036" class="social-btn" aria-label="Phone" title="Call +91 89037 80036">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Split-Screen Case Study Modal -->
+    <div class="modal-backdrop" id="caseModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+        <div class="case-modal">
+            <button type="button" class="modal-close" id="caseModalClose" aria-label="Close case study">&times;</button>
+            <div class="case-modal-grid">
+                <!-- Left: Interactive UI / Flow Prototype Preview -->
+                <div class="case-preview-pane">
+                    <div class="preview-header">
+                        <span class="preview-kicker" id="caseModalRole">Role</span>
+                        <div class="preview-tabs" id="casePreviewTabs" role="tablist"></div>
+                    </div>
+                    <div class="preview-stage" id="casePreviewStage"></div>
+                </div>
+
+                <!-- Right: Phase-by-Phase Storytelling -->
+                <div class="case-story-pane">
+                    <span class="case-year" id="caseModalYear">2025</span>
+                    <h2 id="caseModalTitle">Project Title</h2>
+                    <div class="case-phases" id="casePhases"></div>
+                    <div class="case-stack" id="caseStack"></div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">About Me</h2>
-            <div class="about-content">
-                <div class="about-text scroll-reveal">
-                    <h3>Who I Am</h3>
-                    <p>I'm a Computer Science student at PSG Institute of Technology with a strong foundation in programming languages and web development. I have hands-on experience in full-stack development and am passionate about building efficient, scalable solutions.</p>
-                    <p>Currently pursuing my Bachelor's degree while actively contributing to projects that challenge me to apply theoretical knowledge to practical problems. I'm always eager to learn new technologies and methodologies that can improve my craft.</p>
-                    <h3 style="margin-top: 2.5rem;">What I Do</h3>
-                    <p style="margin: 0.8rem 0;">Full-Stack Web Development</p>
-                    <p style="margin: 0.8rem 0;">UIUX Design</p>
-                    <p style="margin: 0.8rem 0;">Responsive Web Design</p>
-                </div>
-                <div class="about-text scroll-reveal">
-                    <h3>Education</h3>
-                    <div class="info-item">
-                        <strong>Bachelor of Engineering, Computer Science</strong>
-                        <span>PSG Institute of Technology and Applied Research</span>
-                        <span style="display: block; margin-top: 0.5rem; color: var(--accent); font-weight: 600;">2024 - Present | CGPA: 8.76</span>
-                    </div>
-                    <div class="info-item" style="margin-top: 1.5rem;">
-                        <strong>HSC (95.17%)</strong>
-                        <span>Sri Vidhya Bharati Matric Hr Sec School</span>
-                        <span style="display: block; margin-top: 0.5rem; color: var(--accent); font-weight: 600;">2023 - 2024</span>
-                    </div>
-                    <div class="info-item" style="margin-top: 1.5rem;">
-                        <strong>SSLC (95.4%)</strong>
-                        <span>Sri Vidhya Bharati Matric Hr Sec School</span>
-                        <span style="display: block; margin-top: 0.5rem; color: var(--accent); font-weight: 600;">2021 - 2022</span>
-                    </div>
-                </div>
+    <!-- Footer with Signature Organic Orange Wave -->
+    <footer class="site-footer">
+        <div class="footer-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0 48C240 112 480 112 720 64C960 16 1200 16 1440 64V120H0V48Z" fill="#FC5C02"/>
+            </svg>
+        </div>
+        <div class="footer-bar">
+            <div class="container footer-inner">
+                <p>Mithilesh P &copy; <span id="yearNow">2026</span> &bull; Crafted with clarity</p>
+                <a href="#top" class="back-top" aria-label="Back to top">Back to top ↑</a>
             </div>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card scroll-reveal">
-                    <h3>Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">C++ (STL)</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">PHP</span>
-                    </div>
-                </div>
-                <div class="skill-card scroll-reveal">
-                    <h3>Frontend</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">HTML</span>
-                        <span class="skill-tag">CSS</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Figma</span>
-                        <span class="skill-tag">Responsive Design</span>
-                    </div>
-                </div>
-                <div class="skill-card scroll-reveal">
-                    <h3>Backend & Database</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PHP</span>
-                        <span class="skill-tag">MySQL</span>
-                        <span class="skill-tag">Supabase</span>
-                    </div>
-                </div>
-                <div class="skill-card scroll-reveal">
-                    <h3>Tools & Frameworks</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">n8n</span>
-                        <span class="skill-tag">Linux</span>
-                    </div>
-                </div>
-                <div class="skill-card scroll-reveal">
-                    <h3>Core Concepts</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Operating Systems</span>
-                        <span class="skill-tag">DBMS</span>
-                        <span class="skill-tag">OOPS</span>
-                        <span class="skill-tag">Data Structures and Algorithms</span>
-                    </div>
-                </div>
-                <div class="skill-card scroll-reveal">
-                    <h3>Additional Skills</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">MS Excel</span>
-                        <span class="skill-tag">MS Word</span>
-                        <span class="skill-tag">MS PowerPoint</span>
-                        <span class="skill-tag">Canvas</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Featured Projects</h2>
-            <div class="projects-grid">
-
-                <div class="project-card scroll-reveal">
-                    <div class="project-header">
-                        <h3>Project Allocation System</h3>
-                        <p class="project-tech">PHP • MySQL • HTML • CSS</p>
-                    </div>
-                    <div class="project-description">
-                        A web-based system for managing and allocating projects within the Software Development Center at PSG iTech. Streamlines project assignment and tracking with intuitive interface and robust backend.
-                    </div>
-                </div>
-
-                <div class="project-card scroll-reveal">
-                    <div class="project-header">
-                        <h3>E-Certificate Generator</h3>
-                        <p class="project-tech">Python • PDF Generation</p>
-                    </div>
-                    <div class="project-description">
-                        An automated certificate generation tool built with Python libraries. Efficiently creates professional certificates from data, perfect for event management and course completion verification.
-                    </div>
-                </div>
-
-                <div class="project-card scroll-reveal">
-                    <div class="project-header">
-                        <h3>Nexpa - AI Reimbursement System</h3>
-                        <p class="project-tech">Flask • Supabase • AI • Python</p>
-                    </div>
-                    <div class="project-description">
-                        An intelligent reimbursement management system designed to streamline expense claims for organizations. Features automated claim submission, approval workflows, AI-based validation, and intelligent categorization.
-                    </div>
-                </div>
-
-                <div class="project-card scroll-reveal">
-                    <div class="project-header">
-                        <h3>DOMOTICS Smart Home</h3>
-                        <p class="project-tech">Arduino • IoT • C • Sensors</p>
-                    </div>
-                    <div class="project-description">
-                        A comprehensive smart home prototype integrating cutting-edge automation. Features include Gas sensor monitoring, Light sensor controls, Keypad security system, Fire detection, and Laser security systems.
-                    </div>
-                </div>
-
-                <div class="project-card scroll-reveal">
-                    <div class="project-header">
-                        <h3>Stress Analyzer using Polarization</h3>
-                        <p class="project-tech">Physics • Data Analysis • Python</p>
-                    </div>
-                    <div class="project-description">
-                        An innovative prototype capable of analyzing stress in amorphous materials using polarization techniques. Demonstrates knowledge in both physical principles and practical implementation.
-                    </div>
-                </div>
-
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Experience</h2>
-            
-            <div class="experience-item scroll-reveal">
-                <div class="experience-header">
-                    <div>
-                        <h3>Front-End Web Development Internship</h3>
-                        <p class="company">EDUNET</p>
-                    </div>
-                    <span class="date">Aug 2025 - Oct 2025</span>
-                </div>
-                <p>Developed responsive web applications focusing on front-end technologies. Gained practical experience in modern web development practices and best practices.</p>
-            </div>
-
-            <div class="experience-item scroll-reveal">
-                <div class="experience-header">
-                    <div>
-                        <h3>Editor</h3>
-                        <p class="company">Computer Society Of India (CSI)</p>
-                    </div>
-                    <span class="date">Oct 2025 - Present</span>
-                </div>
-                <p>Leading content creation and editorial responsibilities. Managing publications and communications for the student organization.</p>
-            </div>
-
-            <div class="experience-item scroll-reveal">
-                <div class="experience-header">
-                    <div>
-                        <h3>Joint Secretary</h3>
-                        <p class="company">Tamil Mandram</p>
-                    </div>
-                    <span class="date">Oct 2025 - Present</span>
-                </div>
-                <p>Co-leading organizational activities and cultural initiatives. Previously served as Treasurer and Member at various periods.</p>
-            </div>
-
-            <div class="experience-item scroll-reveal">
-                <div class="experience-header">
-                    <div>
-                        <h3>Volunteer</h3>
-                        <p class="company">National Service Scheme (NSS)</p>
-                    </div>
-                    <span class="date">Oct 2024 - Present</span>
-                </div>
-                <p>Contributing to community service initiatives and social welfare programs. Actively participating in NSS events and outreach activities.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title scroll-reveal">Get In Touch</h2>
-            <div class="contact-content">
-                <p class="scroll-reveal">I'm always open to new opportunities, collaborations, and interesting conversations. Let's create something amazing together!</p>
-                
-                <div style="margin: 3rem 0;" class="scroll-reveal">
-                    <a href="mailto:mithileshprabu3@gmail.com" class="btn btn-primary">Send an Email</a>
-                </div>
-
-                <div class="social-links scroll-reveal">
-                    <a href="https://linkedin.com/in/mithilesh2006" class="social-link" title="LinkedIn"><img src="data/linkedin_logo.avif" alt="LinkedIn"></a>
-                    <a href="https://github.com/mithilesh-2006" class="social-link" title="GitHub"><img src="data/git_logo.jpg" alt="GitHub"></a>
-                    <a href="https://leetcode.com/mithilesh_2006" class="social-link" title="LeetCode"><img src="data/leetcode_logo.jpg" alt="LeetCode"></a>
-                    <a href="tel:+918903780036" class="social-link" title="Phone"><img src="data/phone_logo.avif" alt="Phone"></a>
-                </div>
-
-                <div style="margin-top: 3rem;" class="scroll-reveal">
-                    <p style="font-size: 0.95rem; color: var(--text-muted);">Coimbatore, Tamil Nadu • +91 89037 80036</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>Developed by Mithilesh P.</p>
     </footer>
+
     <script src="script.js"></script>
 </body>
 </html>

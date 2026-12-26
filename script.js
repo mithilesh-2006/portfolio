@@ -1,227 +1,314 @@
-// ========== CURSOR AND SCREEN GLOW EFFECTS ==========
-const cursor = document.querySelector('.cursor');
-const cursorGlow = document.querySelector('.cursor-glow');
-const screenGlow = document.querySelector('.screen-glow');
-let mouseX = 0;
-let mouseY = 0;
-let isClicking = false;
+(() => {
+    'use strict';
 
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+    const scrollProgress = document.getElementById('scrollProgress');
+    const siteHeader = document.getElementById('siteHeader');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navItems = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('main section[id]');
 
-    // Update cursor position
-    cursor.style.left = (mouseX - 12) + 'px';
-    cursor.style.top = (mouseY - 12) + 'px';
+    // ========== SCROLL PROGRESS & HEADER STATE ==========
+    function handleScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
 
-    // Update glow ring
-    cursorGlow.style.left = (mouseX - 30) + 'px';
-    cursorGlow.style.top = (mouseY - 30) + 'px';
-
-    // Update screen glow
-    screenGlow.style.left = (mouseX - 200) + 'px';
-    screenGlow.style.top = (mouseY - 200) + 'px';
-
-    // Update background gradient
-    document.body.style.setProperty('--mouse-x', mouseX + 'px');
-    document.body.style.setProperty('--mouse-y', mouseY + 'px');
-
-    // Create trail particles occasionally
-    if (Math.random() < 0.15) {
-        createCursorTrail(mouseX, mouseY);
-    }
-
-    // Update mouse position for cards
-    document.querySelectorAll('.skill-card, .project-card, .experience-item, .info-item, .social-link').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        const x = ((mouseX - rect.left) / rect.width) * 100;
-        const y = ((mouseY - rect.top) / rect.height) * 100;
-        el.style.setProperty('--mouse-x', x + '%');
-        el.style.setProperty('--mouse-y', y + '%');
-    });
-});
-
-document.addEventListener('mousedown', () => {
-    isClicking = true;
-    cursor.classList.add('clicking');
-});
-
-document.addEventListener('mouseup', () => {
-    isClicking = false;
-    cursor.classList.remove('clicking');
-});
-
-document.addEventListener('mouseleave', () => {
-    cursor.classList.remove('active');
-    cursorGlow.classList.remove('active');
-    screenGlow.classList.remove('active');
-});
-
-document.addEventListener('mouseenter', () => {
-    cursor.classList.add('active');
-    cursorGlow.classList.add('active');
-    screenGlow.classList.add('active');
-});
-
-// Create cursor trail effect
-function createCursorTrail(x, y) {
-    const trail = document.createElement('div');
-    trail.className = 'cursor-trail';
-    trail.style.left = (x - 4) + 'px';
-    trail.style.top = (y - 4) + 'px';
-    document.body.appendChild(trail);
-
-    let opacity = 1;
-    let scale = 1;
-    const interval = setInterval(() => {
-        opacity -= 0.08;
-        scale += 0.05;
-        trail.style.opacity = opacity;
-        trail.style.transform = `scale(${scale})`;
-
-        if (opacity <= 0) {
-            clearInterval(interval);
-            trail.remove();
+        if (scrollProgress) {
+            scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
         }
-    }, 30);
-}
 
-// ========== PAGE LOAD ANIMATION ==========
-window.addEventListener('load', () => {
-    document.body.style.opacity = '1';
-    // Trigger initial scroll animations
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        section.style.animation = 'fadeInUp 0.8s ease-out forwards';
-    });
-});
-
-// ========== PARALLAX EFFECT ON SCROLL ==========
-let ticking = false;
-window.addEventListener('scroll', () => {
-    if (!ticking) {
-        window.requestAnimationFrame(() => {
-            const scrolled = window.pageYOffset;
-            const parallaxElements = document.querySelectorAll('[data-parallax]');
-            
-            parallaxElements.forEach(el => {
-                const speed = el.getAttribute('data-parallax') || 0.5;
-                el.style.transform = `translateY(${scrolled * speed}px)`;
-            });
-            
-            ticking = false;
-        });
-        ticking = true;
-    }
-});
-
-// ========== SMOOTH PAGE TRANSITIONS ==========
-document.addEventListener('DOMContentLoaded', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease-in-out';
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 50);
-});
-
-// Add keyboard shortcuts
-document.addEventListener('keydown', (e) => {
-    if (e.key === '/') {
-        e.preventDefault();
-        const aboutSection = document.getElementById('about');
-        if (aboutSection) aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
-    if (e.key === '?') {
-        console.log('Keyboard shortcuts: / = About, S = Skills, P = Projects');
-    }
-});
-
-// ========== PARTICLE ANIMATION ==========
-function createParticles() {
-    const particlesContainer = document.getElementById('particles');
-    const particleCount = 80;
-
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.animationDelay = Math.random() * 20 + 's';
-        particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
-        particle.style.width = (Math.random() * 6 + 2) + 'px';
-        particle.style.height = particle.style.width;
-        particle.style.opacity = Math.random() * 0.5 + 0.3;
-
-        particlesContainer.appendChild(particle);
-    }
-}
-
-createParticles();
-
-// ========== SCROLL PROGRESS BAR ==========
-const scrollProgress = document.querySelector('.scroll-progress');
-window.addEventListener('scroll', () => {
-    const windowHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrolled = (window.scrollY / windowHeight) * 100;
-    scrollProgress.style.width = scrolled + '%';
-});
-
-// ========== SMOOTH SCROLLING ==========
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (siteHeader) {
+            siteHeader.classList.toggle('scrolled', scrollTop > 24);
         }
-    });
-});
 
-// ========== SCROLL REVEAL ANIMATIONS ==========
-const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -100px 0px'
-};
+        updateActiveNav(scrollTop);
+    }
 
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach((entry, index) => {
-        if (entry.isIntersecting) {
-            // Add stagger delay based on proximity to other elements
-            const siblings = entry.target.parentElement?.querySelectorAll('.scroll-reveal') || [];
-            let siblingIndex = 0;
-            
-            for (let i = 0; i < siblings.length; i++) {
-                if (siblings[i] === entry.target) {
-                    siblingIndex = i;
-                    break;
-                }
+    function updateActiveNav(scrollTop) {
+        const offset = 130;
+        let currentId = '';
+
+        sections.forEach((section) => {
+            const top = section.offsetTop - offset;
+            const height = section.offsetHeight;
+            if (scrollTop >= top && scrollTop < top + height) {
+                currentId = section.id;
             }
+        });
 
-            setTimeout(() => {
-                entry.target.classList.add('active');
-            }, Math.min(siblingIndex * 80, 500));
-            
-            observer.unobserve(entry.target);
+        navItems.forEach((link) => {
+            const href = link.getAttribute('href');
+            link.classList.toggle('active', href === `#${currentId}`);
+        });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    // ========== MOBILE NAVIGATION ==========
+    function closeMobileMenu() {
+        if (!menuToggle || !navLinks) return;
+        menuToggle.classList.remove('open');
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('open', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navItems.forEach((item) => {
+            item.addEventListener('click', closeMobileMenu);
+        });
+    }
+
+    // ========== SCROLL REVEAL ==========
+    const revealEls = document.querySelectorAll('.reveal');
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    // ========== PROJECT CATEGORY FILTERING ==========
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectRows = document.querySelectorAll('.project-row');
+
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+
+            filterButtons.forEach((b) => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            projectRows.forEach((row) => {
+                const categories = (row.dataset.category || '').split(' ');
+                const shouldShow = filter === 'all' || categories.includes(filter);
+                row.classList.toggle('is-hidden', !shouldShow);
+                if (shouldShow) {
+                    row.classList.add('visible');
+                }
+            });
+        });
+    });
+
+    // ========== SPLIT-SCREEN CASE STUDY MODAL ==========
+    const CASE_STUDIES = {
+        allocation: {
+            title: 'Project Allocation System',
+            role: 'UI Design & Full-Stack',
+            year: '2025 • PSG iTech SDC',
+            stack: ['PHP', 'MySQL', 'HTML5', 'CSS3'],
+            phases: [
+                { label: '01. Problem', text: 'Manual spreadsheets caused duplicate project assignments, unclear mentor availability, and slow status tracking inside the Software Development Center.' },
+                { label: '02. Trade-offs', text: 'Chose server-rendered PHP + MySQL over a heavy SPA to deploy reliably on campus Apache servers with zero build-step friction.' },
+                { label: '03. Solution', text: 'Designed a clean role-based dashboard for students, mentors, and coordinators with instant conflict checks and status pipelines.' },
+                { label: '04. Impact', text: 'Streamlined project allocation across student batches and eliminated manual matching errors.' }
+            ],
+            tabs: [
+                { label: 'Coordinator View', heading: 'Allocation Dashboard', summary: 'Centralized queue showing unassigned teams, mentor capacity, and one-click approval.', steps: ['1. Filter unallocated teams by domain', '2. Match mentor bandwidth & skills', '3. Lock allocation & notify team'] },
+                { label: 'Student Flow', heading: 'Team Submission Portal', summary: 'Guided 3-step form preventing invalid team sizes or duplicate topic picks.', steps: ['1. Register team members & roll IDs', '2. Rank top 3 problem statements', '3. Track live mentor assignment status'] },
+                { label: 'Data Model', heading: 'Relational Schema', summary: 'Normalized MySQL tables linking students, teams, mentors, and allocation logs.', steps: ['Teams ↔ Allocations (1:1 active)', 'Mentors ↔ Capacity (load-balanced)', 'Audit Log ↔ Timestamped history'] }
+            ]
+        },
+        nexpa: {
+            title: 'Nexpa — AI Reimbursement System',
+            role: 'AI & Backend Lead',
+            year: '2025 • FinTech Workflow',
+            stack: ['Flask', 'Supabase', 'AI Validation', 'Python'],
+            phases: [
+                { label: '01. Problem', text: 'Organizations lose hours manually verifying paper receipts, checking policy limits, and categorizing employee expense claims.' },
+                { label: '02. Trade-offs', text: 'Paired Flask microservices with Supabase Postgres & Storage instead of custom auth/file servers, cutting setup time in half.' },
+                { label: '03. Solution', text: 'Built an automated claim pipeline with AI-assisted receipt validation, policy rule checks, and multi-stage approval routing.' },
+                { label: '04. Impact', text: 'Reduced manual review overhead with automated categorization and instant anomaly flagging.' }
+            ],
+            tabs: [
+                { label: 'AI Check', heading: 'Smart Receipt Validator', summary: 'Extracts vendor, date, and line totals while flagging out-of-policy items automatically.', steps: ['1. Upload receipt image or PDF', '2. AI extracts & categorizes expense', '3. Confidence score routes to approver'] },
+                { label: 'Approval Flow', heading: 'Manager Review Queue', summary: 'Clean split-view comparing receipt evidence against policy thresholds.', steps: ['Auto-approve low-risk claims', 'Escalate flagged anomalies', 'Sync payout status to Supabase'] }
+            ]
+        },
+        certificate: {
+            title: 'E-Certificate Generator',
+            role: 'Solo Build',
+            year: '2025 • Automation',
+            stack: ['Python', 'PDF Generation', 'Batch Processing'],
+            phases: [
+                { label: '01. Problem', text: 'Generating hundreds of personalized event certificates manually in design tools is slow and prone to spelling mistakes.' },
+                { label: '02. Trade-offs', text: 'Used coordinate-precise Python PDF rendering over HTML-to-PDF engines for deterministic typography and fast batch speed.' },
+                { label: '03. Solution', text: 'Created a data-driven Python pipeline reading participant CSVs, centering dynamic names/IDs, and exporting print-ready PDFs.' },
+                { label: '04. Impact', text: 'Generates complete event certificate batches in seconds with consistent alignment and zero manual edits.' }
+            ],
+            tabs: [
+                { label: 'Batch Pipeline', heading: 'CSV → PDF Engine', summary: 'Reads participant rosters and maps fields onto high-DPI certificate templates.', steps: ['1. Validate CSV headers & names', '2. Auto-scale font for long names', '3. Export named PDFs + verification IDs'] },
+                { label: 'Template Spec', heading: 'Layout & Typography', summary: 'Safe-margin bounding boxes ensure names and dates never overlap seals.', steps: ['Centered anchor alignment', 'Custom serif & sans font pairing', 'Embedded unique serial footer'] }
+            ]
+        },
+        domotics: {
+            title: 'DOMOTICS Smart Home',
+            role: 'Embedded & IoT',
+            year: '2024 • Hardware Prototype',
+            stack: ['Arduino', 'C', 'IoT Sensors', 'Security'],
+            phases: [
+                { label: '01. Problem', text: 'Entry-level home setups often lack unified, affordable monitoring for gas leaks, fire hazards, lighting, and perimeter breaches.' },
+                { label: '02. Trade-offs', text: 'Implemented deterministic C polling on Arduino with hardware interrupts for critical alarms rather than relying solely on cloud latency.' },
+                { label: '03. Solution', text: 'Integrated 5 sensor/control modules (gas, LDR light, keypad lock, flame, and laser tripwire) into a single responsive control unit.' },
+                { label: '04. Impact', text: 'Delivered an end-to-end physical prototype demonstrating real-time hazard alerts and automated access control.' }
+            ],
+            tabs: [
+                { label: 'Sensor Mesh', heading: '5-Module Automation', summary: 'Continuous threshold monitoring across safety, lighting, and access subsystems.', steps: ['Gas & Flame → Instant buzzer + alert', 'LDR → Automated ambient lighting', 'Keypad + Laser → Perimeter lock'] },
+                { label: 'Control Loop', heading: 'Embedded C Logic', summary: 'Low-latency sensor reads with debounced keypad input and fail-safe states.', steps: ['Poll analog hazard channels', 'Verify 4-digit keypad state', 'Trigger relay & alarm outputs'] }
+            ]
+        },
+        stress: {
+            title: 'Stress Analyzer using Polarization',
+            role: 'Research & Data Analysis',
+            year: '2024 • Applied Physics',
+            stack: ['Optics', 'Polarization', 'Python', 'Data Analysis'],
+            phases: [
+                { label: '01. Problem', text: 'Internal residual stress in transparent amorphous materials is invisible to the naked eye yet causes sudden structural failure.' },
+                { label: '02. Trade-offs', text: 'Combined a physical circular polariscope setup with Python intensity analysis instead of expensive industrial sensors.' },
+                { label: '03. Solution', text: 'Captured fringe patterns under polarized light and analyzed stress distribution gradients computationally.' },
+                { label: '04. Impact', text: 'Demonstrated accurate non-destructive stress visualization bridging optical physics and Python data analysis.' }
+            ],
+            tabs: [
+                { label: 'Optical Setup', heading: 'Polariscope Pipeline', summary: 'Light passes through polarizer, stressed specimen, and analyzer to reveal isochromatic fringes.', steps: ['1. Polarize incident light source', '2. Pass through amorphous specimen', '3. Capture fringe patterns for analysis'] },
+                { label: 'Python Analysis', heading: 'Stress Gradient Mapping', summary: 'Quantifies fringe density to highlight high-stress concentration zones.', steps: ['Normalize RGB intensity channels', 'Detect fringe order transitions', 'Map relative stress regions'] }
+            ]
+        }
+    };
+
+    const caseModal = document.getElementById('caseModal');
+    const caseModalClose = document.getElementById('caseModalClose');
+    const caseModalRole = document.getElementById('caseModalRole');
+    const caseModalYear = document.getElementById('caseModalYear');
+    const caseModalTitle = document.getElementById('caseModalTitle');
+    const casePreviewTabs = document.getElementById('casePreviewTabs');
+    const casePreviewStage = document.getElementById('casePreviewStage');
+    const casePhases = document.getElementById('casePhases');
+    const caseStack = document.getElementById('caseStack');
+
+    function renderPreviewTab(tab) {
+        if (!casePreviewStage) return;
+        const stepsHtml = tab.steps.map((s) => `<div class="preview-flow-step">${s}</div>`).join('');
+        casePreviewStage.innerHTML = `
+            <div>
+                <h4>${tab.heading}</h4>
+                <p style="margin-top: 0.45rem;">${tab.summary}</p>
+            </div>
+            <div class="preview-flow-steps">${stepsHtml}</div>
+        `;
+    }
+
+    function openCaseStudy(key) {
+        const data = CASE_STUDIES[key];
+        if (!data || !caseModal) return;
+
+        caseModalRole.textContent = data.role;
+        caseModalYear.textContent = data.year;
+        caseModalTitle.textContent = data.title;
+
+        casePhases.innerHTML = data.phases
+            .map((p) => `<div class="case-phase"><h4>${p.label}</h4><p>${p.text}</p></div>`)
+            .join('');
+
+        caseStack.innerHTML = data.stack.map((tech) => `<span>${tech}</span>`).join('');
+
+        casePreviewTabs.innerHTML = data.tabs
+            .map((t, idx) => `<button type="button" class="preview-tab ${idx === 0 ? 'active' : ''}" data-tab-idx="${idx}">${t.label}</button>`)
+            .join('');
+
+        renderPreviewTab(data.tabs[0]);
+
+        casePreviewTabs.querySelectorAll('.preview-tab').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+                casePreviewTabs.querySelectorAll('.preview-tab').forEach((b) => b.classList.remove('active'));
+                tabBtn.classList.add('active');
+                renderPreviewTab(data.tabs[Number(tabBtn.dataset.tabIdx)]);
+            });
+        });
+
+        caseModal.hidden = false;
+        caseModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+        if (!caseModal || caseModal.hidden) return;
+        caseModal.hidden = true;
+        caseModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open-case]').forEach((btn) => {
+        btn.addEventListener('click', () => openCaseStudy(btn.dataset.openCase));
+    });
+
+    if (caseModalClose) {
+        caseModalClose.addEventListener('click', closeCaseStudy);
+    }
+
+    if (caseModal) {
+        caseModal.addEventListener('click', (e) => {
+            if (e.target === caseModal) closeCaseStudy();
+        });
+    }
+
+    // ========== COPY EMAIL WITH TOAST FEEDBACK ==========
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyToast = document.getElementById('copyToast');
+
+    async function copyPrimaryEmail() {
+        const email = (copyEmailBtn && copyEmailBtn.dataset.email) || 'mithileshprabu3@gmail.com';
+        try {
+            await navigator.clipboard.writeText(email);
+            if (copyToast) copyToast.textContent = `Copied ${email} to clipboard!`;
+        } catch {
+            if (copyToast) copyToast.textContent = `Email: ${email}`;
+        }
+
+        if (copyToast) {
+            clearTimeout(copyToast._timer);
+            copyToast._timer = setTimeout(() => {
+                copyToast.textContent = '';
+            }, 3200);
+        }
+    }
+
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', copyPrimaryEmail);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeMobileMenu();
+            closeCaseStudy();
         }
     });
-}, observerOptions);
 
-document.querySelectorAll('.scroll-reveal').forEach(el => {
-    observer.observe(el);
-});
-
-// ========== CARD HOVER EFFECTS ==========
-document.querySelectorAll('.skill-card, .project-card, .experience-item, .info-item, .social-link').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', (x / rect.width) * 100 + '%');
-        card.style.setProperty('--mouse-y', (y / rect.height) * 100 + '%');
-    });
-
-    card.addEventListener('mouseleave', () => {
-        card.style.setProperty('--mouse-x', '50%');
-        card.style.setProperty('--mouse-y', '50%');
-    });
-});
+    // ========== DYNAMIC FOOTER YEAR ==========
+    const yearEl = document.getElementById('yearNow');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+})();
