@@ -119,17 +119,33 @@
             title: 'Project Allocation System',
             role: 'UI Design & Full-Stack',
             year: '2025 • PSG iTech SDC',
-            stack: ['PHP', 'MySQL', 'HTML5', 'CSS3'],
+            stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'GitHub'],
             phases: [
                 { label: '01. Problem', text: 'Manual spreadsheets caused duplicate project assignments, unclear mentor availability, and slow status tracking inside the Software Development Center.' },
                 { label: '02. Trade-offs', text: 'Chose server-rendered PHP + MySQL over a heavy SPA to deploy reliably on campus Apache servers with zero build-step friction.' },
-                { label: '03. Solution', text: 'Designed a clean role-based dashboard for students, mentors, and coordinators with instant conflict checks and status pipelines.' },
+                { label: '03. Solution', text: 'Built separate Admin and Guide portals to manage student group allocation and mentor assignment, with automated email notifications.' },
                 { label: '04. Impact', text: 'Streamlined project allocation across student batches and eliminated manual matching errors.' }
             ],
             tabs: [
-                { label: 'Coordinator View', heading: 'Allocation Dashboard', summary: 'Centralized queue showing unassigned teams, mentor capacity, and one-click approval.', steps: ['1. Filter unallocated teams by domain', '2. Match mentor bandwidth & skills', '3. Lock allocation & notify team'] },
-                { label: 'Student Flow', heading: 'Team Submission Portal', summary: 'Guided 3-step form preventing invalid team sizes or duplicate topic picks.', steps: ['1. Register team members & roll IDs', '2. Rank top 3 problem statements', '3. Track live mentor assignment status'] },
-                { label: 'Data Model', heading: 'Relational Schema', summary: 'Normalized MySQL tables linking students, teams, mentors, and allocation logs.', steps: ['Teams ↔ Allocations (1:1 active)', 'Mentors ↔ Capacity (load-balanced)', 'Audit Log ↔ Timestamped history'] }
+                { label: 'Admin Portal', heading: 'Allocation Dashboard', summary: 'Centralized queue showing unassigned student groups, mentor capacity, and automated email triggers.', steps: ['1. Filter unallocated groups by domain', '2. Assign guide & balance mentor load', '3. Send automated confirmation emails'] },
+                { label: 'Guide Portal', heading: 'Mentor Review View', summary: 'Dedicated portal for faculty guides to review assigned groups, problem statements, and progress.', steps: ['1. View assigned student teams', '2. Approve or request topic revisions', '3. Track milestone submissions'] },
+                { label: 'Data Model', heading: 'Relational Schema', summary: 'Normalized MySQL tables linking students, groups, guides, and notification logs.', steps: ['Groups ↔ Guides (load-balanced)', 'Users ↔ Role Portals (Admin / Guide)', 'Email Queue ↔ Automated dispatch'] }
+            ]
+        },
+        edulink: {
+            title: 'EduLink — Faculty Student Notice System',
+            role: 'Full-Stack & UI',
+            year: '2025 • Academic Platform',
+            stack: ['Python', 'Flask', 'SQLite', 'HTML', 'CSS'],
+            phases: [
+                { label: '01. Problem', text: 'Important academic notices get buried in chat groups, leaving faculty with no visibility into which students actually read them.' },
+                { label: '02. Trade-offs', text: 'Selected Flask + SQLite for a lightweight, zero-config deployment that handles fast read-receipt writes without external DB overhead.' },
+                { label: '03. Solution', text: 'Built a web-based notice portal with targeted announcements and per-student read-status tracking backed by SQLite.' },
+                { label: '04. Impact', text: 'Gave faculty real-time read-acknowledgment visibility and kept academic notices organized in one searchable feed.' }
+            ],
+            tabs: [
+                { label: 'Faculty Feed', heading: 'Notice & Read Analytics', summary: 'Publish targeted academic notices and inspect live student read-status counts.', steps: ['1. Compose notice with department/batch tag', '2. Store & publish via Flask + SQLite', '3. Monitor read-status completion rate'] },
+                { label: 'Student View', heading: 'Notice Inbox', summary: 'Clean unread/read notice stream ensuring no academic deadline is missed.', steps: ['1. View unread notices highlighted at top', '2. Open notice to record read timestamp', '3. Filter past notices by category'] }
             ]
         },
         nexpa: {
