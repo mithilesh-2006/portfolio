@@ -39,7 +39,10 @@
 
         navItems.forEach((link) => {
             const href = link.getAttribute('href');
-            link.classList.toggle('active', href === `#${currentId}`);
+            const isMatch =
+                href === `#${currentId}` ||
+                (currentId === 'work' && (href === '#skills' || href === '#projects'));
+            link.classList.toggle('active', isMatch);
         });
     }
 
