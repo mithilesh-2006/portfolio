@@ -320,27 +320,38 @@
 
     // ========== COPY EMAIL WITH TOAST FEEDBACK ==========
     const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailMobileBtn = document.getElementById('copyEmailMobileBtn');
     const copyToast = document.getElementById('copyToast');
+    const copyToastMobile = document.getElementById('copyToastMobile');
 
     async function copyPrimaryEmail() {
-        const email = (copyEmailBtn && copyEmailBtn.dataset.email) || 'mithileshprabu3@gmail.com';
+        const email =
+            (copyEmailBtn && copyEmailBtn.dataset.email) ||
+            (copyEmailMobileBtn && copyEmailMobileBtn.dataset.email) ||
+            'mithileshprabu3@gmail.com';
+        let msg = `Email: ${email}`;
         try {
             await navigator.clipboard.writeText(email);
-            if (copyToast) copyToast.textContent = `Copied ${email} to clipboard!`;
+            msg = `Copied ${email} to clipboard!`;
         } catch {
-            if (copyToast) copyToast.textContent = `Email: ${email}`;
+            // Clipboard unavailable
         }
 
-        if (copyToast) {
-            clearTimeout(copyToast._timer);
-            copyToast._timer = setTimeout(() => {
-                copyToast.textContent = '';
+        [copyToast, copyToastMobile].forEach((toast) => {
+            if (!toast) return;
+            toast.textContent = msg;
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => {
+                toast.textContent = '';
             }, 3200);
-        }
+        });
     }
 
     if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', copyPrimaryEmail);
+    }
+    if (copyEmailMobileBtn) {
+        copyEmailMobileBtn.addEventListener('click', copyPrimaryEmail);
     }
 
     document.addEventListener('keydown', (e) => {
