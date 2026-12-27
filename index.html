@@ -192,349 +192,246 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="section section-sand">
+        <!-- Side-by-Side Technical Skills & Projects Flip Cards -->
+        <section id="work" class="section section-dual-flip">
             <div class="container">
-                <div class="section-header section-header-center reveal">
-                    <span class="section-kicker">Capabilities</span>
-                    <h2 class="section-title">Technical Skills</h2>
-                    <div class="title-accent"></div>
-                </div>
-
-                <div class="skills-grid">
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">01</span>
-                            <h3>Languages</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">C</span>
-                            <span class="skill-tag">Java</span>
-                            <span class="skill-tag">C++ (STL)</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">TypeScript</span>
-                            <span class="skill-tag">PHP</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">02</span>
-                            <h3>Frontend</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">HTML5</span>
-                            <span class="skill-tag">CSS3</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">Tailwind CSS</span>
-                            <span class="skill-tag">Figma</span>
-                            <span class="skill-tag">Responsive Web Design</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">03</span>
-                            <h3>Backend &amp; Database</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">PHP</span>
-                            <span class="skill-tag">MySQL</span>
-                            <span class="skill-tag">Flask</span>
-                            <span class="skill-tag">SQLite</span>
-                            <span class="skill-tag">Supabase</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">04</span>
-                            <h3>Cloud &amp; Developer Tools</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">AWS EC2</span>
-                            <span class="skill-tag">AWS S3</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">VS Code</span>
-                            <span class="skill-tag">Linux</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">05</span>
-                            <h3>Core CS Concepts</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">DBMS</span>
-                            <span class="skill-tag">OOPS</span>
-                            <span class="skill-tag">Data Structures &amp; Algorithms</span>
-                            <span class="skill-tag">Operating Systems</span>
-                            <span class="skill-tag">System Design</span>
-                        </div>
-                    </article>
-
-                    <article class="skill-card reveal">
-                        <div class="skill-card-head">
-                            <span class="skill-num">06</span>
-                            <h3>UI &amp; Productivity</h3>
-                        </div>
-                        <div class="skill-tags">
-                            <span class="skill-tag">DHTMLX Gantt</span>
-                            <span class="skill-tag">n8n</span>
-                            <span class="skill-tag">MS Excel</span>
-                            <span class="skill-tag">MS Word</span>
-                            <span class="skill-tag">MS PowerPoint</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section section-projects">
-            <div class="container">
-                <div class="section-header section-header-center reveal">
-                    <span class="section-kicker">Selected Work</span>
-                    <h2 class="section-title">Projects</h2>
-                    <div class="title-accent"></div>
-                </div>
-
-                <!-- Project Category Filter -->
-                <div class="project-filters reveal" role="tablist" aria-label="Filter projects by category">
-                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
-                    <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; AI</button>
-                    <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python &amp; Tools</button>
-                    <button class="filter-btn" data-filter="iot" role="tab" aria-selected="false">IoT &amp; Physics</button>
-                </div>
-
-                <div class="projects-flip-grid">
-                    <!-- Card 01 -->
-                    <article class="flip-card reveal" data-category="web" data-project="allocation" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">01</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">UI &amp; Full-Stack</span>
-                                        <span class="year-badge">2025</span>
+                <div class="dual-flip-grid">
+                    <!-- Left Flip Card: Technical Skills -->
+                    <div id="skills" class="section-flip-card reveal" tabindex="0" aria-label="Technical Skills flip card">
+                        <div class="section-flip-inner">
+                            <!-- Front Face -->
+                            <div class="section-flip-front">
+                                <div class="sflip-top">
+                                    <span class="sflip-num">01</span>
+                                    <span class="sflip-kicker">Capabilities</span>
+                                </div>
+                                <div class="sflip-front-main">
+                                    <h2>Technical Skills</h2>
+                                    <div class="title-accent"></div>
+                                    <p class="sflip-desc">
+                                        Full-stack engineering, modern React &amp; TypeScript interfaces, relational databases, and AWS cloud fundamentals.
+                                    </p>
+                                    <div class="sflip-preview-pills">
+                                        <span>C &bull; Java &bull; Python</span>
+                                        <span>React &bull; TypeScript</span>
+                                        <span>PHP &bull; Flask &bull; MySQL</span>
+                                        <span>AWS EC2 &bull; S3</span>
+                                        <span>DBMS &bull; DSA &bull; OOPS</span>
+                                        <span>Figma &bull; DHTMLX Gantt</span>
                                     </div>
                                 </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">Full-Stack Web</span>
-                                    <h3>Project Allocation System</h3>
-                                    <p class="flip-hook">Admin &amp; Guide portals with automated mentor matching.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>PHP</span>
-                                        <span>MySQL</span>
-                                        <span>HTML</span>
-                                        <span>CSS</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
+                                <div class="sflip-foot">
+                                    <span class="sflip-count">6 Skill Domains</span>
+                                    <span class="sflip-cue">Flip to Explore &orarr;</span>
                                 </div>
                             </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">01 / PSG iTech SDC</span>
-                                <h3>Project Allocation System</h3>
-                                <p>Built separate Admin and Guide portals to manage student group allocation and mentor assignment with PHP/MySQL and automated email notifications.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="allocation">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
+
+                            <!-- Back Face -->
+                            <div class="section-flip-back">
+                                <div class="sflip-back-head">
+                                    <div>
+                                        <span class="sflip-back-kicker">Capabilities</span>
+                                        <h3>Technical Skills</h3>
+                                    </div>
+                                    <button type="button" class="sflip-close-btn" aria-label="Flip Technical Skills back">&olarr;</button>
+                                </div>
+                                <div class="sflip-back-scroll">
+                                    <div class="mini-skills-grid">
+                                        <div class="mini-skill-box">
+                                            <h4><span>01</span> Languages</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">C</span>
+                                                <span class="skill-tag">Java</span>
+                                                <span class="skill-tag">C++ (STL)</span>
+                                                <span class="skill-tag">Python</span>
+                                                <span class="skill-tag">TypeScript</span>
+                                                <span class="skill-tag">PHP</span>
+                                            </div>
+                                        </div>
+                                        <div class="mini-skill-box">
+                                            <h4><span>02</span> Frontend</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">HTML5</span>
+                                                <span class="skill-tag">CSS3</span>
+                                                <span class="skill-tag">JavaScript</span>
+                                                <span class="skill-tag">React</span>
+                                                <span class="skill-tag">Tailwind CSS</span>
+                                                <span class="skill-tag">Figma</span>
+                                                <span class="skill-tag">Responsive Design</span>
+                                            </div>
+                                        </div>
+                                        <div class="mini-skill-box">
+                                            <h4><span>03</span> Backend &amp; DB</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">PHP</span>
+                                                <span class="skill-tag">MySQL</span>
+                                                <span class="skill-tag">Flask</span>
+                                                <span class="skill-tag">SQLite</span>
+                                                <span class="skill-tag">Supabase</span>
+                                            </div>
+                                        </div>
+                                        <div class="mini-skill-box">
+                                            <h4><span>04</span> Cloud &amp; Tools</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">AWS EC2</span>
+                                                <span class="skill-tag">AWS S3</span>
+                                                <span class="skill-tag">Git</span>
+                                                <span class="skill-tag">GitHub</span>
+                                                <span class="skill-tag">VS Code</span>
+                                                <span class="skill-tag">Linux</span>
+                                            </div>
+                                        </div>
+                                        <div class="mini-skill-box">
+                                            <h4><span>05</span> Core CS</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">DBMS</span>
+                                                <span class="skill-tag">OOPS</span>
+                                                <span class="skill-tag">DSA</span>
+                                                <span class="skill-tag">OS</span>
+                                                <span class="skill-tag">System Design</span>
+                                            </div>
+                                        </div>
+                                        <div class="mini-skill-box">
+                                            <h4><span>06</span> UI &amp; Productivity</h4>
+                                            <div class="skill-tags">
+                                                <span class="skill-tag">DHTMLX Gantt</span>
+                                                <span class="skill-tag">n8n</span>
+                                                <span class="skill-tag">MS Excel</span>
+                                                <span class="skill-tag">MS Word</span>
+                                                <span class="skill-tag">PowerPoint</span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </article>
+                    </div>
 
-                    <!-- Card 02 -->
-                    <article class="flip-card reveal" data-category="web python" data-project="edulink" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">02</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">Full-Stack &amp; UI</span>
-                                        <span class="year-badge">2025</span>
+                    <!-- Right Flip Card: Projects -->
+                    <div id="projects" class="section-flip-card reveal" tabindex="0" aria-label="Projects flip card">
+                        <div class="section-flip-inner">
+                            <!-- Front Face -->
+                            <div class="section-flip-front">
+                                <div class="sflip-top">
+                                    <span class="sflip-num">02</span>
+                                    <span class="sflip-kicker">Selected Work</span>
+                                </div>
+                                <div class="sflip-front-main">
+                                    <h2>Projects</h2>
+                                    <div class="title-accent"></div>
+                                    <p class="sflip-desc">
+                                        Real-world web platforms, AI-powered workflows, Python automation tools, and award-winning hardware prototypes.
+                                    </p>
+                                    <div class="sflip-preview-pills">
+                                        <span>Project Allocation System</span>
+                                        <span>EduLink Notice System</span>
+                                        <span>Nexpa AI Reimbursement</span>
+                                        <span>E-Certificate Generator</span>
+                                        <span>DOMOTICS Smart Home</span>
+                                        <span>Stress Analyzer (1st Prize)</span>
                                     </div>
                                 </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">Web Platform</span>
-                                    <h3>EduLink — Notice System</h3>
-                                    <p class="flip-hook">Academic notices &amp; student read-status tracking.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>Python</span>
-                                        <span>Flask</span>
-                                        <span>SQLite</span>
-                                        <span>CSS</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
+                                <div class="sflip-foot">
+                                    <span class="sflip-count">6 Featured Builds</span>
+                                    <span class="sflip-cue">Flip to Explore &orarr;</span>
                                 </div>
                             </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">02 / Academic Platform</span>
-                                <h3>EduLink — Faculty Student Notice System</h3>
-                                <p>Web-based platform for academic notices and student read-status tracking, powered by Flask and SQLite database operations.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="edulink">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
+
+                            <!-- Back Face -->
+                            <div class="section-flip-back">
+                                <div class="sflip-back-head">
+                                    <div>
+                                        <span class="sflip-back-kicker">Selected Work</span>
+                                        <h3>Projects</h3>
+                                    </div>
+                                    <button type="button" class="sflip-close-btn" aria-label="Flip Projects back">&olarr;</button>
+                                </div>
+
+                                <div class="mini-project-filters" role="tablist" aria-label="Filter projects by category">
+                                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                                    <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; AI</button>
+                                    <button class="filter-btn" data-filter="python" role="tab" aria-selected="false">Python</button>
+                                    <button class="filter-btn" data-filter="iot" role="tab" aria-selected="false">IoT &amp; Physics</button>
+                                </div>
+
+                                <div class="sflip-back-scroll">
+                                    <div class="mini-projects-list">
+                                        <article class="mini-project-item" data-category="web">
+                                            <div class="mini-proj-head">
+                                                <strong>Project Allocation System</strong>
+                                                <span class="year-badge">2025</span>
+                                            </div>
+                                            <p>Admin &amp; Guide portals with PHP/MySQL and automated email notifications.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">PHP &bull; MySQL</span>
+                                                <button type="button" class="case-study-btn" data-open-case="allocation">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+
+                                        <article class="mini-project-item" data-category="web python">
+                                            <div class="mini-proj-head">
+                                                <strong>EduLink — Notice System</strong>
+                                                <span class="year-badge">2025</span>
+                                            </div>
+                                            <p>Academic notices &amp; student read-status tracking backed by Flask &amp; SQLite.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">Flask &bull; SQLite</span>
+                                                <button type="button" class="case-study-btn" data-open-case="edulink">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+
+                                        <article class="mini-project-item" data-category="web python">
+                                            <div class="mini-proj-head">
+                                                <strong>Nexpa — AI Reimbursement</strong>
+                                                <span class="year-badge">2025</span>
+                                            </div>
+                                            <p>Automated expense claims, approval workflows, and AI receipt validation.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">Flask &bull; Supabase</span>
+                                                <button type="button" class="case-study-btn" data-open-case="nexpa">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+
+                                        <article class="mini-project-item" data-category="python">
+                                            <div class="mini-proj-head">
+                                                <strong>E-Certificate Generator</strong>
+                                                <span class="year-badge">2025</span>
+                                            </div>
+                                            <p>Batch PDF certificate generation pipeline from structured participant CSVs.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">Python &bull; PDF</span>
+                                                <button type="button" class="case-study-btn" data-open-case="certificate">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+
+                                        <article class="mini-project-item" data-category="iot">
+                                            <div class="mini-proj-head">
+                                                <strong>DOMOTICS Smart Home</strong>
+                                                <span class="year-badge">2024</span>
+                                            </div>
+                                            <p>5-sensor home automation with gas, fire, light, keypad &amp; laser security.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">Arduino &bull; C</span>
+                                                <button type="button" class="case-study-btn" data-open-case="domotics">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+
+                                        <article class="mini-project-item" data-category="iot python">
+                                            <div class="mini-proj-head">
+                                                <strong>Stress Analyzer (1st Prize)</strong>
+                                                <span class="year-badge">2024</span>
+                                            </div>
+                                            <p>Optical polarization stress mapping in amorphous materials with Python.</p>
+                                            <div class="mini-proj-foot">
+                                                <span class="role-badge">Physics &bull; Python</span>
+                                                <button type="button" class="case-study-btn" data-open-case="stress">Case Study &rarr;</button>
+                                            </div>
+                                        </article>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </article>
-
-                    <!-- Card 03 -->
-                    <article class="flip-card reveal" data-category="web python" data-project="nexpa" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">03</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">AI &amp; Backend</span>
-                                        <span class="year-badge">2025</span>
-                                    </div>
-                                </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">AI &amp; FinTech</span>
-                                    <h3>Nexpa — AI Reimbursement</h3>
-                                    <p class="flip-hook">Automated expense claims &amp; AI receipt validation.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>Flask</span>
-                                        <span>Supabase</span>
-                                        <span>AI</span>
-                                        <span>Python</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
-                                </div>
-                            </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">03 / AI Workflow</span>
-                                <h3>Nexpa — AI Reimbursement System</h3>
-                                <p>Streamlines organizational expense claims with automated submission, approval workflows, AI-based validation, and smart categorization.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="nexpa">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Card 04 -->
-                    <article class="flip-card reveal" data-category="python" data-project="certificate" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">04</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">Solo Build</span>
-                                        <span class="year-badge">2025</span>
-                                    </div>
-                                </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">Automation Tool</span>
-                                    <h3>E-Certificate Generator</h3>
-                                    <p class="flip-hook">Batch PDF certificate pipeline from structured CSVs.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>Python</span>
-                                        <span>PDF Engine</span>
-                                        <span>Automation</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
-                                </div>
-                            </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">04 / Python Tool</span>
-                                <h3>E-Certificate Generator</h3>
-                                <p>Automated certificate generation tool built with Python libraries to create print-ready certificates from structured data for events.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="certificate">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Card 05 -->
-                    <article class="flip-card reveal" data-category="iot" data-project="domotics" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">05</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">Embedded &amp; IoT</span>
-                                        <span class="year-badge">2024</span>
-                                    </div>
-                                </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">Hardware &amp; IoT</span>
-                                    <h3>DOMOTICS Smart Home</h3>
-                                    <p class="flip-hook">5-sensor home automation &amp; laser security mesh.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>Arduino</span>
-                                        <span>IoT</span>
-                                        <span>C</span>
-                                        <span>Sensors</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
-                                </div>
-                            </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">05 / Smart Home</span>
-                                <h3>DOMOTICS Smart Home</h3>
-                                <p>Real-time smart home prototype integrating gas &amp; fire detection, light controls, keypad access, and laser perimeter security.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="domotics">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Card 06 -->
-                    <article class="flip-card reveal" data-category="iot python" data-project="stress" tabindex="0">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front">
-                                <div class="flip-top">
-                                    <span class="flip-num">06</span>
-                                    <div class="project-badges">
-                                        <span class="role-badge">1st Prize</span>
-                                        <span class="year-badge">2024</span>
-                                    </div>
-                                </div>
-                                <div class="flip-front-body">
-                                    <span class="flip-kicker">Applied Physics</span>
-                                    <h3>Stress Analyzer</h3>
-                                    <p class="flip-hook">Optical polarization stress mapping in materials.</p>
-                                </div>
-                                <div class="flip-front-foot">
-                                    <div class="project-tech-list">
-                                        <span>Physics</span>
-                                        <span>Python</span>
-                                        <span>Data Analysis</span>
-                                    </div>
-                                    <span class="flip-cue">Flip &orarr;</span>
-                                </div>
-                            </div>
-                            <div class="flip-card-back">
-                                <span class="flip-back-kicker">06 / Project Expo Winner</span>
-                                <h3>Stress Analyzer using Polarization</h3>
-                                <p>Analyzes internal stress in amorphous materials using optical polarization and Python data analysis. Won 1st Prize at Project Expo 2024.</p>
-                                <div class="flip-back-actions">
-                                    <button type="button" class="case-study-btn" data-open-case="stress">Case Study &rarr;</button>
-                                    <button type="button" class="flip-back-btn" aria-label="Flip card back">&olarr;</button>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>

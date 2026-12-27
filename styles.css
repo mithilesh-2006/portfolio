@@ -1991,3 +1991,305 @@ a.detail-value:hover {
         padding: 2.5rem 1.25rem;
     }
 }
+
+
+/* ==========================================================================
+   Side-by-Side Technical Skills & Projects Section Flip Cards
+   ========================================================================== */
+.section-dual-flip {
+    background: var(--canvas);
+    padding-block: 64px;
+}
+
+.dual-flip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.section-flip-card {
+    perspective: 1600px;
+    height: 540px;
+    cursor: pointer;
+}
+
+.section-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-flip-card:hover .section-flip-inner,
+.section-flip-card.is-flipped .section-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.section-flip-front,
+.section-flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.section-flip-front {
+    background: radial-gradient(circle at 85% 15%, rgba(252, 92, 2, 0.18) 0%, transparent 48%),
+                linear-gradient(180deg, #1E1B17 0%, #151310 100%);
+    color: var(--white);
+    border-top: 5px solid var(--orange);
+    box-shadow: var(--shadow-lg);
+}
+
+.section-flip-back {
+    background: var(--white);
+    color: var(--espresso);
+    border: 1px solid rgba(110, 106, 99, 0.16);
+    border-top: 5px solid var(--orange);
+    box-shadow: var(--shadow-lg);
+    transform: rotateY(180deg);
+    cursor: default;
+}
+
+.sflip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sflip-num {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--orange);
+}
+
+.sflip-kicker {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.sflip-front-main h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.45rem);
+    color: var(--white);
+    line-height: 1.15;
+}
+
+.sflip-desc {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.96rem;
+    margin: 1.15rem 0 1.4rem;
+}
+
+.sflip-preview-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.sflip-preview-pills span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.36rem 0.78rem;
+    border-radius: var(--radius-pill);
+}
+
+.sflip-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sflip-count {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.sflip-cue {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+/* Back Face Layout */
+.sflip-back-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.sflip-back-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+}
+
+.sflip-back-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--espresso);
+}
+
+.sflip-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(110, 106, 99, 0.25);
+    background: var(--sand-light);
+    color: var(--espresso);
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all var(--transition);
+}
+
+.sflip-close-btn:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+}
+
+.sflip-back-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--orange) transparent;
+}
+
+.mini-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.mini-skill-box {
+    background: var(--sand-light);
+    border: 1px solid rgba(110, 106, 99, 0.12);
+    border-radius: 12px;
+    padding: 0.85rem;
+}
+
+.mini-skill-box h4 {
+    font-size: 0.86rem;
+    color: var(--espresso);
+    margin-bottom: 0.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.mini-skill-box h4 span {
+    font-size: 0.72rem;
+    color: var(--orange);
+    font-weight: 800;
+}
+
+.mini-skill-box .skill-tag {
+    font-size: 0.74rem;
+    padding: 0.24rem 0.58rem;
+    background: var(--white);
+}
+
+.mini-project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+.mini-project-filters .filter-btn {
+    padding: 0.36rem 0.85rem;
+    font-size: 0.78rem;
+}
+
+.mini-projects-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.mini-project-item {
+    background: var(--sand-light);
+    border: 1px solid rgba(110, 106, 99, 0.14);
+    border-left: 3px solid var(--orange);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+}
+
+.mini-project-item.is-hidden {
+    display: none;
+}
+
+.mini-proj-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.mini-proj-head strong {
+    font-size: 0.94rem;
+    color: var(--espresso);
+}
+
+.mini-project-item p {
+    font-size: 0.8rem;
+    color: var(--taupe);
+    margin-bottom: 0.55rem;
+    line-height: 1.45;
+}
+
+.mini-proj-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mini-proj-foot .case-study-btn {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.76rem;
+}
+
+@media (max-width: 992px) {
+    .dual-flip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-flip-card {
+        height: 520px;
+    }
+}
+
+@media (max-width: 560px) {
+    .mini-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-flip-front,
+    .section-flip-back {
+        padding: 1.5rem;
+    }
+}

@@ -87,12 +87,14 @@
         revealEls.forEach((el) => el.classList.add('visible'));
     }
 
-    // ========== PROJECT CATEGORY FILTERING ==========
+    // ========== PROJECT CATEGORY FILTERING & SECTION FLIP CARDS ==========
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const flipCards = document.querySelectorAll('.flip-card');
+    const miniProjects = document.querySelectorAll('.mini-project-item');
+    const sectionFlipCards = document.querySelectorAll('.section-flip-card');
 
     filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             const filter = btn.dataset.filter;
 
             filterButtons.forEach((b) => {
@@ -102,26 +104,37 @@
             btn.classList.add('active');
             btn.setAttribute('aria-selected', 'true');
 
-            flipCards.forEach((card) => {
-                const categories = (card.dataset.category || '').split(' ');
+            miniProjects.forEach((item) => {
+                const categories = (item.dataset.category || '').split(' ');
                 const shouldShow = filter === 'all' || categories.includes(filter);
-                card.classList.toggle('is-hidden', !shouldShow);
-                if (shouldShow) {
-                    card.classList.add('visible');
-                }
+                item.classList.toggle('is-hidden', !shouldShow);
             });
         });
     });
 
-    // Tap / keyboard flip support for touch & accessibility
-    flipCards.forEach((card) => {
+    sectionFlipCards.forEach((card) => {
         card.addEventListener('click', (e) => {
-            if (e.target.closest('[data-open-case]')) return;
-            if (e.target.closest('.flip-back-btn')) {
+            if (e.target.closest('[data-open-case]') || e.target.closest('.filter-btn')) return;
+            if (e.target.closest('.sflip-close-btn')) {
                 card.classList.remove('is-flipped');
                 return;
             }
+            if (e.target.closest('.section-flip-back')) return;
             card.classList.toggle('is-flipped');
+        });
+    });
+
+    // Auto-flip target card when clicking Skills or Projects in navbar
+    navItems.forEach((link) => {
+        link.addEventListener('click', () => {
+            const href = link.getAttribute('href');
+            if (href === '#skills' || href === '#projects') {
+                const targetCard = document.querySelector(href);
+                if (targetCard) {
+                    sectionFlipCards.forEach((c) => c.classList.remove('is-flipped'));
+                    targetCard.classList.add('is-flipped');
+                }
+            }
         });
     });
 
