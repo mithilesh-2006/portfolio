@@ -2330,3 +2330,25 @@ a.detail-value:hover {
         animation: none;
     }
 }
+
+
+/* ==========================================================================
+   Split Experience Columns (Internships & Campus Leadership)
+   ========================================================================== */
+.experience-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.75rem;
+    align-items: start;
+}
+
+.experience-col .subsection-title {
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .experience-split-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}
