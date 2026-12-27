@@ -2212,6 +2212,12 @@ a.detail-value:hover {
     background: var(--white);
 }
 
+.mini-skill-box .skill-tag:hover {
+    background: var(--orange);
+    color: var(--white);
+    border-color: var(--orange);
+}
+
 .mini-project-filters {
     display: flex;
     flex-wrap: wrap;
@@ -2291,5 +2297,36 @@ a.detail-value:hover {
     .section-flip-front,
     .section-flip-back {
         padding: 1.5rem;
+    }
+}
+
+
+/* ==========================================================================
+   Typewriter Cursor Animation
+   ========================================================================== */
+.typewriter-text::before {
+    content: '';
+    display: inline-block;
+}
+
+.typewriter-caret {
+    display: inline-block;
+    width: 3px;
+    height: 0.85em;
+    background: var(--orange);
+    margin-left: 4px;
+    vertical-align: -0.06em;
+    border-radius: 2px;
+    animation: blinkCaret 0.8s steps(1) infinite;
+}
+
+@keyframes blinkCaret {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .typewriter-caret {
+        animation: none;
     }
 }

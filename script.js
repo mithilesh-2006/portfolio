@@ -352,4 +352,43 @@
     if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
     }
+
+    // ========== TYPEWRITER ANIMATION FOR MITHILESH P ==========
+    const typewriterEl = document.getElementById('typewriterName');
+    if (typewriterEl) {
+        const fullText = typewriterEl.dataset.text || 'Mithilesh P';
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!prefersReduced) {
+            const caret = document.createElement('span');
+            caret.className = 'typewriter-caret';
+            caret.setAttribute('aria-hidden', 'true');
+
+            let index = 0;
+            let isDeleting = false;
+
+            function tickTypewriter() {
+                typewriterEl.textContent = fullText.slice(0, index);
+                typewriterEl.appendChild(caret);
+
+                let delay = isDeleting ? 65 : 115;
+
+                if (!isDeleting && index < fullText.length) {
+                    index += 1;
+                } else if (!isDeleting && index === fullText.length) {
+                    isDeleting = true;
+                    delay = 2600;
+                } else if (isDeleting && index > 0) {
+                    index -= 1;
+                } else {
+                    isDeleting = false;
+                    delay = 450;
+                }
+
+                setTimeout(tickTypewriter, delay);
+            }
+
+            tickTypewriter();
+        }
+    }
 })();
